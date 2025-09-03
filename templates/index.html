@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveCalc ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #ff6b6b, #ff8e53);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+        }
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+        <h1 class="text-4xl font-bold text-center text-red-500 mb-6">LoveCalc ❤️</h1>
+        <div class="space-y-4">
+            <input type="text" id="ime1" placeholder="Tvoje ime" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            <input type="text" id="ime2" placeholder="Ime tvojega partnerja" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+            <button onclick="calculateLove()" class="w-full bg-red-500 text-white p-3 rounded-lg hover:bg-red-600 transition duration-300 flex items-center justify-center">
+                <span class="mr-2">Izračunaj ljubezen</span> <span class="heart-beat">❤️</span>
+            </button>
+        </div>
+        <div id="rezultat" class="mt-6 text-center text-lg font-semibold text-gray-700"></div>
+    </div>
+
+    <script>
+        function calculateLove() {
+            const ime1 = document.getElementById('ime1').value.trim().toLowerCase();
+            const ime2 = document.getElementById('ime2').value.trim().toLowerCase();
+            const rezultatDiv = document.getElementById('rezultat');
+
+            if (!ime1 || !ime2) {
+                rezultatDiv.innerHTML = '<p class="text-red-500">Prosim, vnesite obe imeni!</p>';
+                return;
+            }
+
+            // Preprosta logika za izračun združljivosti
+            let score = 0;
+            const combined = ime1 + ime2;
+            for (let i = 0; i < combined.length; i++) {
+                score += combined.charCodeAt(i);
+            }
+            const loveScore = (score % 100) + 1; // Rezultat med 1 in 100
+
+            let message = '';
+            if (loveScore >= 80) {
+                message = `Wow, ${ime1} in ${ime2} imata ${loveScore}% združljivost! Prava ljubezen! 💖`;
+            } else if (loveScore >= 50) {
+                message = `Hm, ${ime1} in ${ime2} imata ${loveScore}% združljivost. Ni slabo, a je še prostor za iskrice! 😊`;
+            } else {
+                message = `Oj, ${ime1} in ${ime2} imata ${loveScore}% združljivost. Morda poskusita kot prijatelja? 😅`;
+            }
+
+            rezultatDiv.innerHTML = `<p>${message}</p>`;
+        }
+    </script>
+</body>
+</html>
