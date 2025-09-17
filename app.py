@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 import random
+import requests
 
 app = Flask(__name__)
 
@@ -32,6 +33,14 @@ def calcLove():
     return render_template("index.html",rezultat = r)
 
 
+@app.route("/dog", methods = ["GET"])
+def dog():
+    baseUrl= "https://dog.ceo/api/breeds/image/random"
+    klic = requests.get(baseUrl)
 
+
+    podatki = klic.json().get("message")
+   
+    return  render_template("dog.html",url = podatki)
 
 app.run(debug= True)
